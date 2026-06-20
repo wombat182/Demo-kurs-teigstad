@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om oss — Mestria</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .omhero{padding:90px 0 30px;text-align:center;position:relative;overflow:hidden}
+  .omhero::before{content:"";position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:1000px;height:700px;background:radial-gradient(50% 50% at 50% 50%,var(--brass-soft),transparent 70%)}
+  .omhero .inner{position:relative;max-width:760px;margin:0 auto}
+  .omhero h1{font-family:"Instrument Serif";font-size:clamp(44px,7vw,82px);line-height:1.02;margin-bottom:20px}
+  .omhero h1 em{font-style:italic;color:var(--brass)}
+  .omhero p{font-size:19px;color:var(--text-2);max-width:560px;margin:0 auto;line-height:1.65}
+  .prose{max-width:680px;margin:0 auto}
+  .prose p{font-size:17.5px;color:var(--text-2);line-height:1.8;margin-bottom:24px}
+  .prose .lead-p{font-family:"Instrument Serif";font-size:clamp(24px,3.2vw,34px);color:var(--text);line-height:1.32;margin-bottom:30px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:30px}
+  .step .n{font-family:"Instrument Serif";font-style:italic;font-size:34px;color:var(--brass);line-height:1;margin-bottom:18px}
+  .step h3{font-size:18px;font-weight:600;margin-bottom:9px}
+  .step p{font-size:14.5px;color:var(--text-2);line-height:1.6}
+  .statband{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+  .statband .s{background:var(--surface);padding:40px 26px;text-align:center}
+  .statband .n{font-family:"Instrument Serif";font-size:clamp(38px,5vw,58px);line-height:1;color:var(--text)}
+  .statband .n em{font-style:italic;color:var(--brass)}
+  .statband .l{font-size:13.5px;color:var(--text-2);margin-top:10px}
+  .quote{max-width:760px;margin:0 auto;text-align:center}
+  .quote blockquote{font-family:"Instrument Serif";font-size:clamp(26px,3.8vw,40px);line-height:1.28;letter-spacing:-.01em}
+  .quote blockquote em{font-style:italic;color:var(--brass)}
+  .quote .cite{margin-top:22px;color:var(--text-3);font-size:14px;letter-spacing:.04em}
+  @media(max-width:880px){.steps{grid-template-columns:1fr}.statband{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mk">M</span><span class="wm">Mestria</span></a>
+    <nav class="links"><a href="katalog.html">Katalog</a><a href="index.html#disipliner">Disipliner</a><a href="om.html">Om oss</a></nav>
+    <label class="hsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" data-headersearch placeholder="Søk i kurs …" autocomplete="off"></label>
+    <div class="right"><a class="login" href="#">Logg inn</a><button class="btn btn-primary">Bli medlem</button><button class="btn btn-ghost menu-btn">☰</button></div>
+  </div>
+</header>
+
+<section class="omhero">
+  <div class="wrap inner">
+    <span class="kicker">Om Mestria</span>
+    <h1>Kunnskap fortjener<br><em>bedre håndverk.</em></h1>
+    <p>Vi bygger stedet der ekte fagfolk lærer bort det de faktisk kan — uten støy, uten fyll.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <p class="lead-p">De fleste kursplattformer er lagre. Endeløse hyller, middelmådig innhold, og ingen som har tatt ansvar for kvaliteten.</p>
+      <p>Mestria er det motsatte. Vi tar inn et kuratert utvalg instruktører som har gjort faget i praksis — en skattejurist som forklarer selskapsrett, en oppdretter som kan fiskevelferd, en utvikler som faktisk har lansert. Så pakker vi det inn i en læringsopplevelse som er verdt tiden din: tette videoer, kunnskapssjekker som får det til å sitte, og notater du tar med deg.</p>
+      <p>Målet er enkelt. Du skal kunne gå inn på ett emne, lære det skikkelig, og komme ut på den andre siden som litt mer av en mester enn da du startet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="shead"><div><h2>Slik fungerer det</h2></div></div>
+    <div class="steps">
+      <div class="step"><div class="n">I</div><h3>Finn faget ditt</h3><p>Bla gjennom disipliner eller søk direkte. Hvert kurs er merket med nivå og varighet.</p></div>
+      <div class="step"><div class="n">II</div><h3>Lær i ditt tempo</h3><p>Se videoene når det passer, ta notater underveis, og test deg selv med kunnskapssjekker.</p></div>
+      <div class="step"><div class="n">III</div><h3>Få det bevist</h3><p>Fullfør kurset og få et kursbevis. Kompetansen er din — for alltid.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="statband">
+      <div class="s"><div class="n">1 <em>240</em></div><div class="l">kurs i katalogen</div></div>
+      <div class="s"><div class="n">312</div><div class="l">instruktører</div></div>
+      <div class="s"><div class="n"><em>4,8</em></div><div class="l">snittvurdering</div></div>
+      <div class="s"><div class="n">9</div><div class="l">disipliner</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap quote">
+    <blockquote>«Vi tar bare inn folk som <em>kan faget sitt</em> — og lar resten være.»</blockquote>
+    <div class="cite">— Prinsippet bak Mestria</div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Klar til å <em>mestre</em> noe nytt?</h2>
+        <p>Begynn med ett emne. Bruk det i hverdagen din innen uka er omme.</p>
+        <button class="btn btn-bone" onclick="location.href='katalog.html'">Utforsk katalogen</button>
+      </div>
+      <ul class="pts">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Livstidstilgang til kursene du kjøper</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>30 dagers åpent kjøp</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Kursbevis på alt du fullfører</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="about"><a class="brand" href="index.html"><span class="mk">M</span><span class="wm">Mestria</span></a><p>Et kuratert fagakademi. Lær av folk som har mestret faget — i ditt eget tempo.</p></div>
+      <div class="fcol"><h4>Disipliner</h4><a href="katalog.html?cat=jus">Jus &amp; selskap</a><a href="katalog.html?cat=okonomi">Økonomi</a><a href="katalog.html?cat=teknologi">Teknologi &amp; AI</a><a href="katalog.html?cat=akvakultur">Akvakultur</a></div>
+      <div class="fcol"><h4>Mestria</h4><a href="katalog.html">Katalog</a><a href="om.html">Om oss</a><a href="#">Bli instruktør</a><a href="#">Kursbevis</a></div>
+      <div class="fcol"><h4>Selskap</h4><a href="#">Kontakt</a><a href="#">Personvern</a><a href="#">Vilkår</a></div>
+    </div>
+    <div class="fbar"><span>© 2026 Mestria · mestria.no — utkast.</span><span class="serif">Mestre faget.</span></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,14 +1,19 @@
 # Mestria
 
-Et utkast til kursplattform — forside + læringsside med video, notater og kunnskapssjekk.
-Ren statisk HTML, ingen byggesteg.
+Et utkast til kursplattform — futuristisk, men dempet og smaksikkert. Fire sider, ren statisk HTML, ingen byggesteg.
 
-## Filer
-- `index.html` — forsiden (katalog, disipliner, søk)
-- `kurs.html` — læringssiden (video, notater, quiz, kursoversikt)
+## Sider
+- `index.html` — forside (hero, disipliner, populært, verdier)
+- `katalog.html` — kurskatalog med filtre, søk og sortering
+- `om.html` — om oss
+- `kurs.html` — kursside (ENK vs AS av Martin Teigstad Moe) med video, kursinnhold, kunnskapssjekk og notater
+
+## Delte filer
+- `styles.css` — designsystemet (farger, typografi, komponenter)
+- `app.js` — kursdata + delte hjelpere
 
 ## Publiser med GitHub Pages
-1. Last opp filene til repoet (eller `git push`).
+1. Last opp alle filene til repoet (eller `git push`) — i **roten**, ikke i en undermappe.
 2. Repo → **Settings → Pages** → Source: `main` / `/root` → Save.
 3. Live på `https://<bruker>.github.io/<repo>/` etter ~1 min.
 

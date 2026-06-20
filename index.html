@@ -3,410 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mestria — fagakademiet</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500;1,6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --noir:#0C0A09; --noir2:#14110E; --char:#1A1611; --char2:#211C16;
-    --line:#2B2620; --line2:#3B342B;
-    --bone:#ECE6DB; --bone-dim:#A79E90; --bone-faint:#6E665B;
-    --brass:#C6A765; --brass-d:#A98B4E; --brass-soft:rgba(198,167,101,.10);
-    --maxw:1200px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--noir);color:var(--bone);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  .serif{font-family:"Bodoni Moda",serif}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 36px}
-  .label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-dim);font-weight:600}
-  ::selection{background:var(--brass);color:var(--noir)}
-
-  /* top strip */
-  .strip{border-bottom:1px solid var(--line);background:var(--noir2)}
-  .strip .wrap{display:flex;justify-content:center;gap:30px;padding:9px 36px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-faint)}
-  .strip b{color:var(--brass);font-weight:600}
-  .strip span:nth-child(2){opacity:.4}
-
-  /* header */
-  header{position:sticky;top:0;z-index:60;background:rgba(12,10,9,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:30px;height:78px}
-  .brand{display:flex;align-items:center;gap:13px}
-  .mono-m{width:38px;height:38px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-family:"Bodoni Moda";font-weight:700;font-size:20px;color:var(--brass);flex:none}
-  .wordmark{font-family:"Bodoni Moda";font-weight:700;font-size:25px;letter-spacing:.02em}
-  .nlinks{display:flex;gap:30px;margin-left:auto;font-size:14px;color:var(--bone-dim);font-weight:500}
-  .nlinks a{position:relative;padding:4px 0;transition:color .2s}
-  .nlinks a:hover{color:var(--bone)}
-  .nlinks a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--brass);transition:width .25s}
-  .nlinks a:hover::after{width:100%}
-  .btn{font-family:"Hanken Grotesk";font-weight:600;font-size:13.5px;letter-spacing:.02em;cursor:pointer;border-radius:8px;padding:11px 22px;border:1px solid transparent;transition:all .22s}
-  .btn-pri{background:var(--bone);color:var(--noir)}
-  .btn-pri:hover{background:#fff}
-  .btn-line{background:transparent;border-color:var(--line2);color:var(--bone)}
-  .btn-line:hover{border-color:var(--brass);color:var(--brass)}
-  .menu{display:none}
-
-  /* hero */
-  .hero{position:relative;padding:96px 0 30px;border-bottom:1px solid var(--line)}
-  .hero .wrap{max-width:1000px}
-  .hero .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:30px}
-  .hero .eyebrow .ln{width:46px;height:1px;background:var(--brass)}
-  h1{font-family:"Bodoni Moda";font-weight:700;font-size:clamp(52px,8.2vw,104px);line-height:.97;letter-spacing:-.01em;margin-bottom:30px}
-  h1 em{font-style:italic;font-weight:500;color:var(--brass)}
-  .hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--bone-dim);max-width:560px;line-height:1.65;margin-bottom:42px}
-
-  .search{display:flex;align-items:center;max-width:640px;border:1px solid var(--line2);border-radius:11px;background:var(--noir2);transition:border-color .25s}
-  .search:focus-within{border-color:var(--brass)}
-  .search .field{flex:1;display:flex;align-items:center;gap:13px;padding:0 20px}
-  .search svg{flex:none;stroke:var(--bone-faint)}
-  .search input{flex:1;border:none;outline:none;background:none;font-family:inherit;font-size:16px;color:var(--bone);padding:19px 0}
-  .search input::placeholder{color:var(--bone-faint)}
-  .search .sel{border-left:1px solid var(--line);padding:0 4px}
-  .search select{appearance:none;border:none;background:none;font-family:inherit;font-weight:600;font-size:14px;color:var(--bone-dim);padding:0 34px 0 18px;height:100%;cursor:pointer;outline:none;
-    background-image:url("data:image/svg+xml,%3Csvg width='9' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l3.5 3.5L8 1' stroke='%23A79E90' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-  .search button{margin:7px;border:none;border-radius:8px;background:var(--bone);color:var(--noir);font-family:inherit;font-weight:600;font-size:14px;padding:0 26px;cursor:pointer;transition:background .2s}
-  .search button:hover{background:#fff}
-  .quick{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;font-size:13.5px;color:var(--bone-faint)}
-  .quick a{color:var(--bone-dim);transition:color .2s}
-  .quick a:hover{color:var(--brass)}
-
-  /* discipline ticker */
-  .ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--noir);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .ticker .run{display:flex;gap:42px;white-space:nowrap;width:max-content;padding:16px 0;animation:run 70s linear infinite}
-  .ticker .run span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-faint)}
-  .ticker .run span::before{content:"·";margin-right:42px;color:var(--brass);opacity:.5}
-  @keyframes run{to{transform:translateX(-50%)}}
-
-  /* section header */
-  .sec{padding:84px 0}
-  .sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:28px;margin-bottom:40px;border-bottom:1px solid var(--line)}
-  .sechead .lbl{margin-bottom:14px}
-  .sechead h2{font-family:"Bodoni Moda";font-weight:700;font-size:clamp(30px,4vw,46px);letter-spacing:-.01em;line-height:1}
-  .sechead .more{font-size:13.5px;color:var(--brass);white-space:nowrap;font-weight:600}
-  .sechead .more:hover{color:var(--bone)}
-
-  /* disciplines index */
-  .disc{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
-  .drow{display:flex;align-items:baseline;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .25s}
-  .drow:hover{padding-left:14px}
-  .drow .num{font-size:12px;letter-spacing:.1em;color:var(--bone-faint);width:30px;flex:none}
-  .drow .dnm{font-family:"Bodoni Moda";font-weight:500;font-size:23px;flex:1;transition:color .2s}
-  .drow:hover .dnm{color:var(--brass)}
-  .drow .dct{font-size:13px;color:var(--bone-faint);letter-spacing:.04em}
-  .drow .arr{margin-left:14px;opacity:0;transform:translateX(-6px);transition:all .25s;stroke:var(--brass)}
-  .drow:hover .arr{opacity:1;transform:translateX(0)}
-
-  /* rail */
-  .rail{display:flex;gap:1px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -36px;padding:0 36px;scrollbar-width:none}
-  .rail::-webkit-scrollbar{display:none}
-  .rail .card{min-width:330px;scroll-snap-align:start}
-
-  /* catalog */
-  .filters{display:flex;gap:0;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-bottom:8px}
-  .chip{font-family:inherit;font-size:13px;letter-spacing:.04em;font-weight:600;cursor:pointer;color:var(--bone-faint);background:none;border:none;padding:16px 20px;position:relative;transition:color .2s;text-transform:uppercase}
-  .chip:hover{color:var(--bone)}
-  .chip.active{color:var(--bone)}
-  .chip.active::after{content:"";position:absolute;left:20px;right:20px;bottom:-1px;height:2px;background:var(--brass)}
-  .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 26px}
-  .toolbar .cnt{font-size:13px;letter-spacing:.04em;color:var(--bone-faint)}
-  .toolbar .cnt b{color:var(--bone);font-weight:600}
-  .sortbox{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--bone-faint)}
-  .sortbox select{font-family:inherit;font-weight:600;font-size:13px;color:var(--bone);border:1px solid var(--line2);border-radius:7px;padding:8px 12px;background:var(--noir2);cursor:pointer;outline:none}
-
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .card{display:flex;flex-direction:column;background:var(--noir);padding:30px 28px;cursor:pointer;transition:background .25s}
-  .card:hover{background:var(--char)}
-  .card .ctop{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-  .card .cat{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:600}
-  .card .lvl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-faint)}
-  .card h3{font-family:"Bodoni Moda";font-weight:500;font-size:24px;line-height:1.16;letter-spacing:-.005em;margin-bottom:12px}
-  .card .cdesc{font-size:14px;color:var(--bone-dim);line-height:1.6;margin-bottom:26px;flex:1}
-  .card .crule{height:1px;background:var(--line);margin-bottom:18px}
-  .card .cfoot{display:flex;align-items:center;justify-content:space-between}
-  .instr{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--bone-dim)}
-  .av{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-family:"Bodoni Moda";font-weight:600;font-size:11px;color:var(--bone-dim);flex:none}
-  .rate{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--bone)}
-  .rate svg{fill:var(--brass)}
-  .rate .rc{color:var(--bone-faint)}
-  .card .price{font-family:"Bodoni Moda";font-weight:600;font-size:18px;margin-top:18px}
-  .card .price small{font-family:"Hanken Grotesk";font-weight:400;font-size:12px;color:var(--bone-faint)}
-  .empty{grid-column:1/-1;background:var(--noir);text-align:center;padding:80px 0;color:var(--bone-faint);letter-spacing:.04em}
-
-  /* instructor */
-  .teach{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--noir2)}
-  .teach .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;padding:90px 36px;align-items:center}
-  .teach .lbl{margin-bottom:20px}
-  .teach h2{font-family:"Bodoni Moda";font-weight:700;font-size:clamp(32px,4.2vw,52px);line-height:1.02;letter-spacing:-.01em;margin-bottom:22px}
-  .teach h2 em{font-style:italic;font-weight:500;color:var(--brass)}
-  .teach p{color:var(--bone-dim);max-width:440px;margin-bottom:30px;font-size:16px}
-  .teach .pts{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
-  .teach .pts li{display:flex;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-  .teach .pts .n{font-family:"Bodoni Moda";font-style:italic;font-size:20px;color:var(--brass);width:36px;flex:none}
-  .teach .pts .tx b{display:block;font-weight:600;margin-bottom:2px}
-  .teach .pts .tx span{font-size:14px;color:var(--bone-dim)}
-
-  /* stats */
-  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .stat{background:var(--noir);padding:44px 30px}
-  .stat .n{font-family:"Bodoni Moda";font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-.01em}
-  .stat .n em{font-style:italic;color:var(--brass);font-weight:500}
-  .stat .l{font-size:13px;letter-spacing:.04em;color:var(--bone-dim);margin-top:12px}
-
-  /* footer */
-  footer{border-top:1px solid var(--line);padding:70px 0 40px;background:var(--noir)}
-  .fgrid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;margin-bottom:54px}
-  .fbrand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-  .fcol p{color:var(--bone-dim);font-size:14px;max-width:280px}
-  .fcol h4{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-faint);margin-bottom:20px;font-weight:600}
-  .fcol a{display:block;color:var(--bone-dim);font-size:14.5px;margin-bottom:13px;transition:color .2s}
-  .fcol a:hover{color:var(--brass)}
-  .fbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px;font-size:12.5px;letter-spacing:.04em;color:var(--bone-faint);flex-wrap:wrap;gap:12px}
-
-  @media(max-width:1000px){
-    .grid{grid-template-columns:repeat(2,1fr)}
-    .disc{grid-template-columns:1fr}
-    .teach .wrap{grid-template-columns:1fr;gap:40px}
-    .stats .wrap{grid-template-columns:1fr 1fr}
-    .fgrid{grid-template-columns:1fr 1fr}
-  }
-  @media(max-width:680px){
-    .wrap{padding:0 22px}
-    .nlinks{display:none}.menu{display:inline-flex;margin-left:auto}
-    .grid{grid-template-columns:1fr}
-    .search{flex-direction:column;align-items:stretch}
-    .search .sel{border-left:none;border-bottom:1px solid var(--line);padding:6px}
-    .search button{margin:0 7px 7px}
-    .sechead{flex-direction:column;align-items:flex-start}
-    .fgrid{grid-template-columns:1fr}
-    .hero{padding:60px 0 26px}
-  }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
-</style>
+<title>Mestria — lær av de beste i faget</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="strip"><div class="wrap">
-  <span>Et kuratert fagakademi</span><span>—</span><span><b>1 240</b> kurs · ny tilgang hver uke</span>
-</div></div>
-
-<header>
+<header class="site">
   <div class="wrap nav">
-    <a class="brand" href="#"><span class="mono-m">M</span><span class="wordmark">Mestria</span></a>
-    <nav class="nlinks">
-      <a href="#disipliner">Disipliner</a>
-      <a href="#katalog">Katalog</a>
-      <a href="#underviser">Underviser</a>
-      <a href="#">Logg inn</a>
+    <a class="brand" href="index.html"><span class="mk">M</span><span class="wm">Mestria</span></a>
+    <nav class="links">
+      <a href="katalog.html">Katalog</a>
+      <a href="index.html#disipliner">Disipliner</a>
+      <a href="om.html">Om oss</a>
     </nav>
-    <button class="btn btn-pri">Bli medlem</button>
-    <button class="btn btn-line menu" aria-label="Meny">☰</button>
+    <label class="hsearch">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" data-headersearch placeholder="Søk i kurs …" autocomplete="off">
+    </label>
+    <div class="right">
+      <a class="login" href="#">Logg inn</a>
+      <button class="btn btn-primary">Bli medlem</button>
+      <button class="btn btn-ghost menu-btn" aria-label="Meny">☰</button>
+    </div>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow"><span class="ln"></span><span class="label">Fagakademiet</span></div>
-    <h1>Der du<br><em>mestrer</em> faget.</h1>
-    <p class="lead">Videokurs, quizzer og veiledning innen jus, økonomi, teknologi, akvakultur og mer — kuratert og undervist av folk som faktisk kan det.</p>
-
-    <div class="search">
-      <div class="sel">
-        <select id="heroCat" onchange="setCat(this.value)" aria-label="Disiplin">
-          <option value="alle">Alle disipliner</option>
-          <option value="jus">Jus &amp; selskap</option>
-          <option value="okonomi">Økonomi</option>
-          <option value="teknologi">Teknologi &amp; AI</option>
-          <option value="ledelse">Ledelse</option>
-          <option value="akvakultur">Akvakultur</option>
-          <option value="maritimt">Maritimt</option>
-          <option value="helse">Helse</option>
-          <option value="sprak">Språk</option>
-        </select>
-      </div>
+  <div class="wrap inner">
+    <span class="kicker">Norges fagakademi</span>
+    <h1>Lær av de <em>beste</em><br>i faget.</h1>
+    <p class="lead">Videokurs, quizzer og veiledning innen jus, økonomi, teknologi, akvakultur og mer — samlet på ett sted.</p>
+    <div class="searchbar">
       <div class="field">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="heroQ" type="text" placeholder="Hva ønsker du å mestre?" autocomplete="off" oninput="setQuery(this.value)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="heroQ" placeholder="Hva vil du lære?" autocomplete="off" onkeydown="if(event.key==='Enter')goSearch(this.value)">
       </div>
-      <button onclick="document.getElementById('katalog').scrollIntoView()">Søk</button>
+      <button onclick="goSearch(document.getElementById('heroQ').value)">Søk</button>
     </div>
-    <div class="quick">
-      <span class="label" style="letter-spacing:.18em">Etterspurt</span>
-      <a href="#" onclick="quick('selskapsrett');return false">Selskapsrett</a>
-      <a href="#" onclick="quick('regnskap');return false">Regnskap</a>
-      <a href="#" onclick="quick('akvakultur');return false">Akvakultur</a>
-      <a href="#" onclick="quick('AI');return false">AI for ledere</a>
+    <div class="chips">
+      <a href="katalog.html?q=selskapsrett">Selskapsrett</a>
+      <a href="katalog.html?q=regnskap">Regnskap</a>
+      <a href="katalog.html?q=AI">AI for ledere</a>
+      <a href="katalog.html?cat=akvakultur">Akvakultur</a>
+      <a href="katalog.html?q=båtfører">Båtførerprøven</a>
+    </div>
+    <p class="trust"><b>1 240</b> kurs · <b>312</b> instruktører · ny tilgang hver uke</p>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section tight" id="disipliner">
+  <div class="wrap">
+    <div class="shead"><div><h2>Bla gjennom disipliner</h2><p>Fra grunnkurs til mesternivå.</p></div><a class="more" href="katalog.html">Se alle →</a></div>
+    <div class="cats">
+      <a class="cat-tile" href="katalog.html?cat=jus"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span><div><div class="nm">Jus &amp; selskap</div><div class="ct">186 kurs</div></div></a>
+      <a class="cat-tile" href="katalog.html?cat=okonomi"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span><div><div class="nm">Økonomi</div><div class="ct">154 kurs</div></div></a>
+      <a class="cat-tile" href="katalog.html?cat=teknologi"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 5l-2 14"/></svg></span><div><div class="nm">Teknologi &amp; AI</div><div class="ct">203 kurs</div></div></a>
+      <a class="cat-tile" href="katalog.html?cat=ledelse"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div><div class="nm">Ledelse</div><div class="ct">131 kurs</div></div></a>
+      <a class="cat-tile" href="katalog.html?cat=akvakultur"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M2 12c4-5 11-5 15 0-4 5-11 5-15 0zm15 0l5-3v6l-5-3z"/><circle cx="7" cy="11" r="1" fill="currentColor"/></svg></span><div><div class="nm">Akvakultur</div><div class="ct">42 kurs</div></div></a>
+      <a class="cat-tile" href="katalog.html?cat=maritimt"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 14a7 7 0 0 0 14 0M7 11H5m12 0h2"/></svg></span><div><div class="nm">Maritimt</div><div class="ct">64 kurs</div></div></a>
+      <a class="cat-tile" href="katalog.html?cat=helse"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 12h4l2-5 3 10 2-5h4"/></svg></span><div><div class="nm">Helse</div><div class="ct">97 kurs</div></div></a>
+      <a class="cat-tile" href="katalog.html?cat=sprak"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><div class="nm">Språk</div><div class="ct">73 kurs</div></div></a>
     </div>
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker"><div class="run" id="run"></div></div>
+<!-- POPULAR RAIL -->
+<section class="section tight">
+  <div class="wrap"><div class="shead"><div><h2>Populært akkurat nå</h2></div><a class="more" href="katalog.html">Hele katalogen →</a></div></div>
+  <div class="wrap"><div class="rail" id="popular"></div></div>
+</section>
 
-<!-- DISCIPLINES -->
-<section class="sec" id="disipliner">
+<!-- PREVIEW GRID -->
+<section class="section tight">
   <div class="wrap">
-    <div class="sechead">
-      <div><div class="label lbl">Utforsk</div><h2>Disipliner</h2></div>
-      <a class="more" href="#katalog">Hele katalogen →</a>
+    <div class="shead"><div><h2>Verdt å starte med</h2></div></div>
+    <div class="grid" id="preview"></div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead"><div><h2>Bygget for å sitte</h2><p>Ikke bare video — en hel læringsopplevelse.</p></div></div>
+    <div class="values">
+      <div class="val"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg></span><h3>Lær i ditt tempo</h3><p>Korte, tette videoleksjoner du kan se når det passer — på alle enheter.</p></div>
+      <div class="val"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><h3>Test forståelsen</h3><p>Kunnskapssjekker underveis, så du vet at det faktisk sitter før du går videre.</p></div>
+      <div class="val"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></span><h3>Ta det med deg</h3><p>Egne notater knyttet til videoen, og kursbevis når du er ferdig.</p></div>
     </div>
-    <div class="disc" id="disc"></div>
   </div>
 </section>
 
-<!-- FEATURED RAIL -->
-<section class="sec" style="padding-top:0">
+<!-- INSTRUCTOR BAND -->
+<section class="section tight">
   <div class="wrap">
-    <div class="sechead"><div><div class="label lbl">Kuratert</div><h2>Utvalgte kurs</h2></div></div>
-  </div>
-  <div class="wrap"><div class="rail" id="rail"></div></div>
-</section>
-
-<!-- CATALOG -->
-<section class="sec" id="katalog" style="padding-top:0">
-  <div class="wrap">
-    <div class="sechead"><div><div class="label lbl">Alt på ett sted</div><h2>Katalogen</h2></div></div>
-    <div class="filters" id="chips"></div>
-    <div class="toolbar">
-      <span class="cnt" id="cnt"></span>
-      <div class="sortbox">Sortér
-        <select id="sort" onchange="render()">
-          <option value="pop">Mest valgt</option>
-          <option value="rating">Best vurdert</option>
-          <option value="low">Lavest pris</option>
-          <option value="high">Høyest pris</option>
-        </select>
+    <div class="band">
+      <div>
+        <h2>Lær bort det du har <em>mestret.</em></h2>
+        <p>Mestria tar inn instruktører med ekte dybde i faget. Vi håndterer video, quizzer, kursbevis og betaling — du holder deg til det du kan.</p>
+        <button class="btn btn-bone">Bli instruktør</button>
       </div>
+      <ul class="pts">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Du setter prisen og beholder mest av inntekten</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Bygg kurset én gang, undervis i det igjen og igjen</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Nå deltakere i hele landet fra dag én</li>
+      </ul>
     </div>
-    <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<!-- INSTRUCTOR -->
-<section class="teach" id="underviser">
-  <div class="wrap">
-    <div>
-      <div class="label lbl">For instruktører</div>
-      <h2>Lær bort det<br>du har <em>mestret.</em></h2>
-      <p>Mestria er invitasjonsbasert. Vi tar inn et fåtall instruktører med ekte dybde i faget — og tar oss av video, quizzer, kursbevis og betaling, så du kan holde deg til det du kan.</p>
-      <button class="btn btn-pri">Søk om plass</button>
-    </div>
-    <ul class="pts">
-      <li><span class="n">I</span><span class="tx"><b>Behold mest av inntekten</b><span>Du setter prisen. Vi tar en lav, flat andel.</span></span></li>
-      <li><span class="n">II</span><span class="tx"><b>Bygg én gang, undervis alltid</b><span>Video, quizzer og notater bygges inn i kurset.</span></span></li>
-      <li><span class="n">III</span><span class="tx"><b>Et selskap du deler navn med</b><span>Kuratert utvalg, ikke et åpent marked.</span></span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- STATS -->
-<section class="sec stats" style="padding:0;border-bottom:1px solid var(--line)">
-  <div class="wrap" style="padding:0">
-    <div class="stat"><div class="n">1 <em>240</em></div><div class="l">kurs i katalogen</div></div>
-    <div class="stat"><div class="n">9</div><div class="l">disipliner, grunn til mester</div></div>
-    <div class="stat"><div class="n"><em>4,8</em></div><div class="l">snittvurdering</div></div>
-    <div class="stat"><div class="n">∞</div><div class="l">livstidstilgang</div></div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
+<footer class="site">
   <div class="wrap">
     <div class="fgrid">
-      <div class="fcol">
-        <div class="fbrand"><span class="mono-m" style="width:34px;height:34px;font-size:18px">M</span><span class="wordmark" style="font-size:22px">Mestria</span></div>
-        <p>Et kuratert fagakademi. Lær av folk som har mestret faget — i ditt eget tempo.</p>
-      </div>
-      <div class="fcol"><h4>Disipliner</h4><a href="#">Jus &amp; selskap</a><a href="#">Økonomi</a><a href="#">Teknologi &amp; AI</a><a href="#">Akvakultur</a></div>
-      <div class="fcol"><h4>Mestria</h4><a href="#">Bli medlem</a><a href="#">Undervis</a><a href="#">Kursbevis</a><a href="#">For bedrift</a></div>
-      <div class="fcol"><h4>Selskap</h4><a href="#">Om oss</a><a href="#">Kontakt</a><a href="#">Personvern</a><a href="#">Vilkår</a></div>
+      <div class="about"><a class="brand" href="index.html"><span class="mk">M</span><span class="wm">Mestria</span></a><p>Et kuratert fagakademi. Lær av folk som har mestret faget — i ditt eget tempo.</p></div>
+      <div class="fcol"><h4>Disipliner</h4><a href="katalog.html?cat=jus">Jus &amp; selskap</a><a href="katalog.html?cat=okonomi">Økonomi</a><a href="katalog.html?cat=teknologi">Teknologi &amp; AI</a><a href="katalog.html?cat=akvakultur">Akvakultur</a></div>
+      <div class="fcol"><h4>Mestria</h4><a href="katalog.html">Katalog</a><a href="om.html">Om oss</a><a href="#">Bli instruktør</a><a href="#">Kursbevis</a></div>
+      <div class="fcol"><h4>Selskap</h4><a href="#">Kontakt</a><a href="#">Personvern</a><a href="#">Vilkår</a></div>
     </div>
-    <div class="fbar"><span>© 2026 Mestria · mestria.no — utkast. Innhold og priser er plassholdere.</span><span class="serif" style="font-style:italic;color:var(--brass)">Mestre faget.</span></div>
+    <div class="fbar"><span>© 2026 Mestria · mestria.no — utkast. Innhold og priser er plassholdere.</span><span class="serif">Mestre faget.</span></div>
   </div>
 </footer>
 
+<script src="app.js"></script>
 <script>
-  // ticker
-  const subjects=["Selskapsrett","Regnskap","Akvakultur","Arbeidsrett","KI for ledere","Førstehjelp","Verdivurdering","Prosjektledelse","Skatterett","Fiskevelferd","Datasikkerhet","Båtførerprøven","Personalledelse","Bokføring","Kontraktsrett","Spansk"];
-  document.getElementById('run').innerHTML=(subjects.map(s=>`<span>${s}</span>`).join('')).repeat(2);
-
-  // disciplines
-  const disc=[
-    {cat:"jus",nm:"Jus & selskap",ct:"186 kurs"},
-    {cat:"okonomi",nm:"Økonomi",ct:"154 kurs"},
-    {cat:"teknologi",nm:"Teknologi & AI",ct:"203 kurs"},
-    {cat:"ledelse",nm:"Ledelse",ct:"131 kurs"},
-    {cat:"akvakultur",nm:"Akvakultur",ct:"42 kurs"},
-    {cat:"maritimt",nm:"Maritimt",ct:"64 kurs"},
-    {cat:"helse",nm:"Helse",ct:"97 kurs"},
-    {cat:"sprak",nm:"Språk",ct:"73 kurs"}
-  ];
-  document.getElementById('disc').innerHTML=disc.map((d,i)=>`
-    <div class="drow" onclick="setCat('${d.cat}',true)">
-      <span class="num">${String(i+1).padStart(2,'0')}</span>
-      <span class="dnm">${d.nm}</span>
-      <span class="dct">${d.ct}</span>
-      <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </div>`).join('');
-
-  // catalog
-  const C=[
-    {cat:"jus",dep:"Jus & selskap",lvl:"Mester",t:"Selskapsrett: ENK vs AS",d:"Velg riktig selskapsform — ansvar, skatt og struktur, av en skattejurist.",i:"Martin T. Moe",r:5.0,rc:842,p:2490,pop:98,feat:true},
-    {cat:"jus",dep:"Jus & selskap",lvl:"Viderekommen",t:"Arbeidsrett for ledere",d:"Ansettelse, oppsigelse og konflikt uten dyre tabber.",i:"Silje Brekke",r:4.8,rc:398,p:2890,pop:84},
-    {cat:"jus",dep:"Jus & selskap",lvl:"Mester",t:"Skatt & MVA for små selskaper",d:"Praktisk skatte- og avgiftshåndtering for AS og ENK.",i:"Martin T. Moe",r:4.9,rc:511,p:3200,pop:91,feat:true},
-    {cat:"okonomi",dep:"Økonomi",lvl:"Grunn",t:"Regnskap fra A til Å",d:"Før ditt eget regnskap med trygghet — bilag, MVA og årsoppgjør.",i:"Anne Lie",r:4.7,rc:1203,p:1990,pop:95,feat:true},
-    {cat:"okonomi",dep:"Økonomi",lvl:"Mester",t:"Verdivurdering & kapitalallokering",d:"Tenk som en langsiktig eier. Owner earnings, moats og allokering.",i:"Martin T. Moe",r:5.0,rc:267,p:4200,pop:79,feat:true},
-    {cat:"teknologi",dep:"Teknologi & AI",lvl:"Viderekommen",t:"Bygg AI-apper fra idé til lansering",d:"Lag og publiser AI-drevne web-apper — uten et team i ryggen.",i:"Martin T. Moe",r:4.9,rc:356,p:3900,pop:93,feat:true},
-    {cat:"teknologi",dep:"Teknologi & AI",lvl:"Grunn",t:"Python for nybegynnere",d:"Automatiser arbeid og analyser data fra bunnen av.",i:"Ola Nilsen",r:4.8,rc:2140,p:1490,pop:97},
-    {cat:"teknologi",dep:"Teknologi & AI",lvl:"Viderekommen",t:"Datasikkerhet i praksis",d:"Beskytt virksomheten mot phishing, lekkasjer og ransomware.",i:"Mona Vik",r:4.7,rc:432,p:2690,pop:72},
-    {cat:"ledelse",dep:"Ledelse",lvl:"Viderekommen",t:"KI for ledere",d:"Forstå mulighetene og risikoene — og ta gode beslutninger om AI.",i:"Jonas Aas",r:4.8,rc:298,p:2990,pop:88,feat:true},
-    {cat:"ledelse",dep:"Ledelse",lvl:"Grunn",t:"Prosjektledelse i praksis",d:"Planlegg, styr og lever i tide og innenfor budsjett.",i:"Kari Stene",r:4.6,rc:740,p:3490,pop:80},
-    {cat:"akvakultur",dep:"Akvakultur",lvl:"Mester",t:"Drift & fiskevelferd",d:"Daglig drift av oppdrettsanlegg med vekt på velferd og biologi.",i:"Ingrid Hauge",r:4.9,rc:188,p:4900,pop:74,feat:true},
-    {cat:"akvakultur",dep:"Akvakultur",lvl:"Mester",t:"Lokalitet, miljø & rømmingssikring",d:"Miljøpåvirkning, lusehåndtering og krav til lokaliteter.",i:"Ingrid Hauge",r:4.8,rc:96,p:5400,pop:58},
-    {cat:"maritimt",dep:"Maritimt",lvl:"Grunn",t:"Båtførerprøven",d:"Teori og prøveforberedelse for det obligatoriske båtførerbeviset.",i:"Kari Nordvik",r:4.9,rc:3120,p:1290,pop:99},
-    {cat:"helse",dep:"Helse",lvl:"Grunn",t:"Førstehjelp & hjertestarter",d:"Lovpålagt grunnopplæring — redde liv når sekundene teller.",i:"Røde Fjord",r:4.9,rc:1880,p:990,pop:96},
-    {cat:"sprak",dep:"Språk",lvl:"Grunn",t:"Spansk fra start",d:"Snakk spansk i hverdagssituasjoner etter åtte uker.",i:"Lucía Roca",r:4.8,rc:1450,p:1190,pop:86},
-    {cat:"okonomi",dep:"Økonomi",lvl:"Grunn",t:"Personlig økonomi & sparing",d:"Budsjett, gjeld, fond og pensjon — kontroll på egne penger.",i:"Per Aamodt",r:4.7,rc:980,p:990,pop:82}
-  ];
-
-  let query="",cat="alle";
-  const grid=document.getElementById('grid'),cnt=document.getElementById('cnt');
-  const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
-  const kr=n=>n.toLocaleString('nb-NO');
-  const stars=r=>{let s='';for(let i=0;i<5;i++)s+=`<svg width="12" height="12" viewBox="0 0 24 24" style="opacity:${i<Math.round(r)?1:.22}"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></svg>`;return s;};
-  const card=c=>`
-    <article class="card" onclick="location.href='kurs.html'">
-      <div class="ctop"><span class="cat">${c.dep}</span><span class="lvl">${c.lvl}</span></div>
-      <h3>${c.t}</h3>
-      <p class="cdesc">${c.d}</p>
-      <div class="crule"></div>
-      <div class="cfoot">
-        <span class="instr"><span class="av">${initials(c.i)}</span>${c.i}</span>
-        <span class="rate">${c.r.toFixed(1).replace('.',',')}<span class="stars" style="display:inline-flex;gap:1px">${stars(c.r)}</span><span class="rc">(${kr(c.rc)})</span></span>
-      </div>
-      <div class="price">${kr(c.p)} <small>kr</small></div>
-    </article>`;
-
-  document.getElementById('rail').innerHTML=C.filter(c=>c.feat).map(card).join('');
-
-  const cats=[["alle","Alle"],...disc.map(d=>[d.cat,d.nm.split(' ')[0].replace('&','')])];
-  function chips(){document.getElementById('chips').innerHTML=cats.map(([k,l])=>`<button class="chip ${cat===k?'active':''}" onclick="setCat('${k}')">${l}</button>`).join('');}
-
-  function render(){
-    chips();
-    const s=document.getElementById('sort').value;
-    let list=C.filter(c=>{const ok=cat==='alle'||c.cat===cat;return ok&&(c.t+' '+c.d+' '+c.i+' '+c.dep).toLowerCase().includes(query.toLowerCase());});
-    if(s==='rating')list.sort((a,b)=>b.r-a.r);else if(s==='low')list.sort((a,b)=>a.p-b.p);else if(s==='high')list.sort((a,b)=>b.p-a.p);else list.sort((a,b)=>b.pop-a.pop);
-    cnt.innerHTML=`Viser <b>${list.length}</b> av 1 240 kurs`;
-    grid.innerHTML=list.length?list.map(card).join(''):`<div class="empty">Ingen kurs matchet «${query}».</div>`;
-  }
-  function setQuery(v){query=v;document.getElementById('heroQ').value=v;render();}
-  function setCat(v,scroll){cat=v;const opt=['alle','jus','okonomi','teknologi','ledelse','akvakultur','maritimt','helse','sprak'];document.getElementById('heroCat').value=opt.includes(v)?v:'alle';render();if(scroll)document.getElementById('katalog').scrollIntoView();}
-  function quick(v){setQuery(v);document.getElementById('katalog').scrollIntoView();}
-  render();
+  document.getElementById('popular').innerHTML=[...COURSES].sort((a,b)=>b.pop-a.pop).slice(0,8).map(courseCard).join('');
+  document.getElementById('preview').innerHTML=COURSES.slice(0,6).map(courseCard).join('');
 </script>
 </body>
 </html>
